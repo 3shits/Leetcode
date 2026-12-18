@@ -11,52 +11,75 @@
 class Solution {
 public:
     ListNode* mergeKLists(vector<ListNode*>& lists) {
-        ListNode *head = nullptr;
-        ListNode *tail = nullptr;
-        
-        while(1)
+    if(lists.size() == 0)
+    return nullptr;
+
+    while(lists.size() > 1)
+    {
+        std::vector<ListNode*> newLists;
+        for(int i = 0 ;  i < lists.size() ; i +=2)
         {
-            int ind = -1;
-            for(int i = 0 ; i < lists.size() ; i++)
-            {
-                if(lists[i] != nullptr)
-                {
-                    ind = i;
-                    break;
-                }
-            }
-            
-            if(ind == -1)
-            break;
+            ListNode *l1 = lists[i];
+            ListNode *l2 = i+1 < lists.size() ? lists[i+1] : nullptr;
+            ListNode *merged = mergeLists(l1,l2);
+            newLists.emplace_back(merged);
+        }
 
-            for(int i = 0 ;  i < lists.size() ; i++)
-            {
-                ListNode *h = lists[i];
-                if(!h)
-                continue;
-                
-                if(lists[ind]->val > h->val)
-                {
-                    ind = i;
-                }
-            }
+        lists = newLists;
+    }
 
-            ListNode *min = lists[ind];
-            lists[ind] = lists[ind]->next;
-            min->next = nullptr;
-            
-            if(!head)
+    return lists[0];
+    }
+
+    ListNode* mergeLists(ListNode* l1 , ListNode *l2)
+    {
+        if(!l1)
+        return l2;
+        if(!l2)
+        return l1;
+        ListNode *head = nullptr , *tail = nullptr;
+        ListNode *temp = nullptr;
+        if(l1->val < l2->val)
+        {
+            temp = l1;
+            head = temp;
+            l1 = l1->next;
+            temp->next = nullptr;
+        }
+        else
+        {
+            temp = l2;
+            head = temp;
+            l2 = l2->next;
+            temp->next = nullptr;
+        }
+
+        tail = head;
+        while(l1 && l2)
+        {
+            if(l1->val < l2->val)
             {
-                head = min;
-                tail = head;
+                temp = l1;
+                tail->next = temp;
+                tail = tail->next;
+                l1 = l1->next;
+                temp->next = nullptr;
             }
             else
             {
-               tail->next = min;
-               tail = tail->next;
+                temp = l2;
+                tail->next = temp;
+                tail = tail->next;
+                l2 = l2->next;
+                temp->next = nullptr;
             }
         }
-    
-    return head;
+
+        if(l2)
+        tail->next = l2;
+        if(l1)
+        tail->next = l1;
+
+        return head;
     }
 };
