@@ -13,9 +13,10 @@ public:
     ListNode* mergeKLists(vector<ListNode*>& lists) {
         ListNode *head = nullptr;
         ListNode *tail = nullptr;
-        int ind = -1;
+        
         while(1)
         {
+            int ind = -1;
             for(int i = 0 ; i < lists.size() ; i++)
             {
                 if(lists[i] != nullptr)
@@ -43,12 +44,6 @@ public:
             ListNode *min = lists[ind];
             lists[ind] = lists[ind]->next;
             min->next = nullptr;
-            
-            if(lists[ind] == nullptr)
-            {
-                ind  = -1;
-            }
-
             
             if(!head)
             {
