@@ -9,7 +9,7 @@ public:
             freq[s[j] - 'A']++;
             maxf = std::max(maxf , freq[s[j] - 'A']);
 
-            while((j-i+1) - maxf > k)
+            if((j-i+1) - maxf > k)
             {
                 freq[s[i] - 'A']--;
                 i++;
