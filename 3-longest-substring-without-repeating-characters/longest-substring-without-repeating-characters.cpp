@@ -4,21 +4,15 @@ public:
     int lengthOfLongestSubstring(string s) {
 
         int max = 0;
-        int i = 0 ,j = 0;
+        int i = 0;
         unordered_set<char> seen;
-        while(j < s.length())
+        for(int j = 0 ;  j < s.length() ; j++)
         {
-            if(seen.find(s[j]) != seen.end())
-            {
-                seen.erase(s[i]);
-                i++;
-            }
-            else
-            {
-                seen.insert(s[j]);
-                j++;
-                max = (j - i) > max ? j - i  : max ;
-            }
+            while(seen.find(s[j]) != seen.end())
+            seen.erase(s[i++]);
+
+            seen.insert(s[j]);
+            max = std::max(j - i + 1, max); 
         }
 
         return max;
