@@ -19,8 +19,6 @@ public:
                 j++;
                 max = (j - i) > max ? j - i  : max ;
             }
-            
-            
         }
 
         return max;
