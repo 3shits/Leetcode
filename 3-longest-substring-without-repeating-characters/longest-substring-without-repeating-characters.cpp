@@ -17,8 +17,9 @@ public:
             {
                 seen.insert(s[j]);
                 j++;
+                max = (j - i) > max ? j - i  : max ;
             }
-            max = (j - i) > max ? j - i  : max ;
+            
             
         }
 
