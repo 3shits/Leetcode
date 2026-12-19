@@ -1,19 +1,17 @@
-#include <unordered_map>
 class Solution {
 public:
     int characterReplacement(string s, int k) {
-        unordered_map<char , int> freq;
-        
+        int freq[26] = {0};
         int i = 0 , maxf = 0;
         int max = 0;
         for(int j = 0 ; j < s.length() ; j++)
         {
-            freq[s[j]]++;
-            maxf = std::max(maxf , freq[s[j]]);
+            freq[s[j] - 'A']++;
+            maxf = std::max(maxf , freq[s[j] - 'A']);
 
             while((j-i+1) - maxf > k)
             {
-                freq[s[i]]--;
+                freq[s[i] - 'A']--;
                 i++;
             }
 
