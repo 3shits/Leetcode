@@ -9,8 +9,7 @@ public:
             if(std::abs(arr[l]-x) < std::abs(arr[ind]-x))
             ind = l;
         }
-
-        cout << arr[ind] << '\n';
+        
         i = j = ind;
         k--;
 
