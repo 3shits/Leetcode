@@ -1,38 +1,22 @@
 class Solution {
 public:
     vector<int> findClosestElements(vector<int>& arr, int k, int x) {
-        vector<int> res;
-        int i = 0 , j = 0 ,ind = 0;
-        
-        for(int l = 0;  l < arr.size() ; l++)
+        int left = 0  , right = arr.size() - k;
+        while(left < right)
         {
-            if(std::abs(arr[l]-x) < std::abs(arr[ind]-x))
-            ind = l;
-        }
-        
-        i = j = ind;
-        k--;
+            int mid = left + (right - left) / 2;
 
-        while(k > 0)
-        {
-            if(i - 1 >= 0 && j+1 < arr.size())
-            {
-                if(std::abs(arr[i-1]-x) <= std::abs(arr[j+1] - x))
-                i--;
-                else
-                j++;
-            }
-            else if(i <= 0 && j < arr.size())
-            j++;
+            if(x - arr[mid] > arr[mid + k] - x)
+            left = mid + 1;
             else
-            i--;
-
-            k--;
+            right = mid;
         }
 
-        
-        for(i ; i <= j ; i++)
-        res.emplace_back(arr[i]);
+        vector<int> res;
+        for(int i = left ; i < left+k ; i++)
+        {
+            res.emplace_back(arr[i]);
+        }
 
         return res;
     }
