@@ -19,7 +19,7 @@ public:
                 hit++;
                 seen[s[r]]--;
             }
-            while(hit == t.length() && r - l + 1 >= t.length())
+            while(hit == t.length())
             {
                 if(seen.find(s[l]) != seen.end())
                 {
