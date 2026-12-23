@@ -17,15 +17,10 @@ public:
             {   
                 if(seen[s[r]] > 0)
                 hit++;
-
                 seen[s[r]]--;
             }
             while(hit == t.length() && r - l + 1 >= t.length())
             {
-                // cout << "hit :" << hit << '\n';
-                // cout << "l :" << l << '\n';
-                // cout << "r :" << r << '\n';
-
                 if(seen.find(s[l]) != seen.end())
                 {
                     if(seen[s[l]] >= 0)
@@ -43,7 +38,7 @@ public:
             }
             r++;
         }
-
+        
         if(start < 0)
         return "";
 
