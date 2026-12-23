@@ -21,20 +21,18 @@ public:
             }
             while(hit == t.length())
             {
+                if(r - l <= end - start)
+                {
+                    start = l; 
+                    end = r;
+                }
                 if(seen.find(s[l]) != seen.end())
                 {
-                    if(seen[s[l]] >= 0)
-                    {
-                        if(r - l <= end - start)
-                        {
-                            start = l; 
-                            end = r;
-                        }
-                        hit--;
-                    }
                     seen[s[l]]++;
+                    if(seen[s[l]] > 0)
+                    --hit;
                 }
-                l++;
+                ++l;
             }
             r++;
         }
