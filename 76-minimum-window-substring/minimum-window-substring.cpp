@@ -38,13 +38,11 @@ public:
             }
             r++;
         }
-        
+
         if(start < 0)
         return "";
 
-        std::string res;
-        while(start <= end)
-        res += s[start++];
+        std::string res = s.substr(start, end - start + 1);
 
         return res;
     }
