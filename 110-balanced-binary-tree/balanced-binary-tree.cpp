@@ -13,7 +13,6 @@ class Solution {
 public:
     bool isBalanced(TreeNode* root) {
         int check = findHeights(root);
-        cout << check << '\n';
         if(check < 0)
         return false;
         
