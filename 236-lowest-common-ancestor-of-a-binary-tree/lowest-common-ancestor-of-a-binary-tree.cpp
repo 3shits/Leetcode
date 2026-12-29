@@ -1,0 +1,41 @@
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode(int x) : val(x), left(NULL), right(NULL) {}
+ * };
+ */
+class Solution {
+public:
+    TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+        if(root)
+        {
+            TreeNode *left = lowestCommonAncestor(root->left , p , q);
+            TreeNode *right = lowestCommonAncestor(root->right , p , q);
+            if(left || right)
+            return left ? left : right;
+            else
+            {
+                if(search(root , p) && search(root , q))
+                {
+                    return root;
+                }
+            }
+        }
+        
+        return nullptr;
+    }
+
+    bool search(TreeNode* node , TreeNode* target)
+    {
+        if(!node)
+        return false;
+
+        if(node == target)
+        return true;
+
+        return search(node->left , target) || search(node->right , target);
+    }
+};
