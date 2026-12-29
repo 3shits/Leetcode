@@ -22,7 +22,7 @@ public:
         
         if(node->val >= max)
         return countPaths(node->left , node->val)+countPaths(node->right , node->val)+1;
-        else
+        
         return countPaths(node->left , max)+countPaths(node->right , max);
     }
 };
