@@ -40,64 +40,24 @@ public:
 
 class Solution {
 public:
-    enum gridPos{
-        TOPLEFT,
-        TOPRIGHT,
-        BOTTOMLEFT,
-        BOTTOMRIGHT
-    };
     Node* construct(vector<vector<int>>& grid) {
-        return createLeaf(grid);
+        return createLeaf(grid , 0 , 0 , grid.size());
     }
-
-    vector<vector<int>> createSlice(vector<vector<int>>& grid , gridPos g)
+    
+    Node* createLeaf(vector<vector<int>>& grid , int r , int c , int len)
     {
-        int r1 , r2 , c1 , c2;
-        switch(g)
-        {
-            case TOPLEFT:
-            r1 = 0; r2 = grid.size() / 2 - 1; c1 = 0 ; c2 = grid[0].size()/2 - 1;
-            break;
-            case TOPRIGHT:
-            r1 = 0; r2 = grid.size() / 2 - 1; c1 = grid[0].size()/2 ; c2 = grid[0].size() - 1;
-            break;
-            case BOTTOMLEFT:
-            r1 = grid.size()/2; r2 = grid.size() - 1 ; c1 = 0 ; c2 = grid[0].size()/2 - 1;
-            break;
-            case BOTTOMRIGHT:
-            r1 = grid.size()/2; r2 = grid.size() - 1 ; c1 = grid[0].size()/2 ; c2 = grid[0].size() - 1;
-            break;
-            default:
-            return {};
-        }
-
-        vector<vector<int>> result;
-        for(int i = r1 ; i <= r2 ; i++)
-        {
-            result.emplace_back(grid[i].begin() + c1 , grid[i].begin() + c2 + 1);
-        }
-
-        return result;
-    }
-
-    Node* createLeaf(vector<vector<int>>& grid)
-    {
-        if(grid.size()*grid[0].size() == 1)
-            return new Node(grid[0][0] , 1);
+        if( len == 1)
+            return new Node(grid[r][c] , 1);
         else
         {
-            vector<vector<int>> topl = createSlice(grid , TOPLEFT);
-            vector<vector<int>> topr = createSlice(grid , TOPRIGHT);
-            vector<vector<int>> botl = createSlice(grid , BOTTOMLEFT);
-            vector<vector<int>> botr = createSlice(grid , BOTTOMRIGHT);
-            Node* topLeft = createLeaf(topl);
-            Node* topRight = createLeaf(topr);
-            Node* bottomLeft = createLeaf(botl);
-            Node* bottomRight = createLeaf(botr);
-            
+            int half = len/2;
+            Node* topLeft = createLeaf(grid , r , c , half);
+            Node* topRight = createLeaf(grid , r , c + half , half );
+            Node* bottomLeft = createLeaf(grid , r + half , c , half);
+            Node* bottomRight = createLeaf(grid , r + half , c+ half , half);
             if(checkVals(topLeft , topRight , bottomLeft , bottomRight))
             return new Node(topLeft->val , 1);
-            else
+
             return new Node(topLeft->val , 0 , topLeft , topRight , bottomLeft , bottomRight);
         }
     }
