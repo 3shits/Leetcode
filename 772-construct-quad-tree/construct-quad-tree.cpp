@@ -43,7 +43,7 @@ public:
     Node* construct(vector<vector<int>>& grid) {
         return createLeaf(grid , 0 , 0 , grid.size());
     }
-    
+
     Node* createLeaf(vector<vector<int>>& grid , int r , int c , int len)
     {
         if( len == 1)
@@ -56,9 +56,12 @@ public:
             Node* bottomLeft = createLeaf(grid , r + half , c , half);
             Node* bottomRight = createLeaf(grid , r + half , c+ half , half);
             if(checkVals(topLeft , topRight , bottomLeft , bottomRight))
-            return new Node(topLeft->val , 1);
+            {
+                delete topLeft , topRight , bottomLeft , bottomRight;
+                return new Node(grid[r][c] , 1);
+            }
 
-            return new Node(topLeft->val , 0 , topLeft , topRight , bottomLeft , bottomRight);
+            return new Node(grid[r][c] , 0 , topLeft , topRight , bottomLeft , bottomRight);
         }
     }
 
