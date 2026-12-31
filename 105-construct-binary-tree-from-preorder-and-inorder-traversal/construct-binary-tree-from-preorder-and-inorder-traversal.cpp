@@ -12,29 +12,27 @@
 class Solution {
 public:
     TreeNode* buildTree(vector<int>& preorder, vector<int>& inorder) {
-        return build(preorder , inorder , 0 , 0 , inorder.size()-1);
+        unordered_map<int,int> inorderMap;
+        for(int i = 0 ;  i < inorder.size() ; i++)
+        inorderMap[inorder[i]] = i;
+        return build(preorder , inorderMap , 0 , 0 , inorder.size()-1);
     }
 
-    TreeNode* build(vector<int>& preorder, vector<int>& inorder , int preorderStart , int inorderStart , int end)
+    TreeNode* build(vector<int>& preorder, unordered_map<int,int>& inorder , int preorderStart , int inorderStart , int end)
     {
         if(inorderStart > end)
         return nullptr;
         TreeNode* node = new TreeNode(preorder[preorderStart]);
-        int left = findInorderIndex(inorder , preorder[preorderStart] , inorderStart , end);
+        int left = findInorderSize(inorder , preorder[preorderStart]) - inorderStart;
         node->left = build(preorder , inorder , preorderStart + 1 , inorderStart ,inorderStart+left-1);
         node->right = build(preorder , inorder ,preorderStart+left+1, inorderStart+left+1 , end);
         
         return node;
     }
 
-    int findInorderIndex(vector<int>& inorder , int target , int start , int end)
+    int findInorderSize(unordered_map<int,int>& inorder , int target)
     {
-        for(int i = start ; i <= end ; i++)
-        {
-            if(inorder[i] == target)
-            return i - start;
-        }
-        return -1;
+        return inorder[target];
     }
 
 };
