@@ -10,43 +10,25 @@
  * };
  */
 class Solution {
-private:
-    struct NodeSum{
-        int withRoot;
-        int withoutRoot;
-
-        NodeSum()
-        {
-            withRoot = 0;
-            withoutRoot = 0;
-        }
-
-        NodeSum(int a , int b){
-            withRoot = a;
-            withoutRoot = b;
-        }
-
-    };
-
 public:
     int rob(TreeNode* root) {
-        NodeSum* result = robbing(root);
+        std::pair<int,int> result = robbing(root);
 
-        return std::max(result->withRoot , result->withoutRoot);
+        return std::max(result.second , result.first);
     }
 
-    NodeSum* robbing(TreeNode* node)
+    std::pair<int,int> robbing(TreeNode* node)
     {
         if(!node)
-        return new NodeSum();
+        return {0,0};
 
-        NodeSum* left = robbing(node->left);
-        NodeSum* right = robbing(node->right);
+        std::pair<int,int> left = robbing(node->left);
+        std::pair<int,int> right = robbing(node->right);
         
-        int withRoot = node->val + left->withoutRoot + right->withoutRoot;
-        int withoutRoot = std::max(left->withoutRoot,left->withRoot) + std::max(right->withRoot , right->withoutRoot);
+        int withRoot = node->val + left.first + right.first;
+        int withoutRoot = std::max(left.second,left.first) + std::max(right.second , right.first);
 
-        return new NodeSum(withRoot,withoutRoot);
+        return {withoutRoot,withRoot};
     }
 
 };
